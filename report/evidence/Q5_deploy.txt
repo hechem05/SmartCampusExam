@@ -1,0 +1,20 @@
+PS> kind load docker-image ticket-service:1.0.0 --name exam
+Image: "ticket-service:1.0.0" with ID "sha256:142a8e86766a74914ac501a78107b9f152a9fed5571b7226a312cff122013c99" not yet present on node "exam-control-plane", loading...
+
+PS> kubectl apply -f k8s/deployment.yaml
+deployment.apps/api created
+
+PS> kubectl -n exam rollout status deployment/api --timeout=60s
+Waiting for deployment "api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "api" successfully rolled out
+
+PS> kubectl -n exam get deployment api
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    2/2     2            2           7s
+
+PS> kubectl -n exam get pods -l app=ticket -o wide
+NAME                   READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+api-65554d9bc5-5mtcx   1/1     Running   0          7s    10.244.0.8   exam-control-plane   <none>           <none>
+api-65554d9bc5-9mxgr   1/1     Running   0          7s    10.244.0.9   exam-control-plane   <none>           <none>
+

@@ -1,0 +1,40 @@
+PS> docker compose down
+ Container smartcampusexam-api-1 Stopping
+ Container smartcampusexam-api-1 Stopped
+ Container smartcampusexam-api-1 Removing
+ Container smartcampusexam-api-1 Removed
+ Container smartcampusexam-db-1 Stopping
+ Container smartcampusexam-db-1 Stopped
+ Container smartcampusexam-db-1 Removing
+ Container smartcampusexam-db-1 Removed
+ Network smartcampusexam_default Removing
+ Network smartcampusexam_default Removed
+
+PS> docker compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+
+PS> docker volume ls --filter name=smartcampusexam
+DRIVER    VOLUME NAME
+local     smartcampusexam_db-data
+
+PS> docker compose up -d --wait
+ Network smartcampusexam_default Creating
+ Network smartcampusexam_default Created
+ Container smartcampusexam-db-1 Creating
+ Container smartcampusexam-db-1 Created
+ Container smartcampusexam-api-1 Creating
+ Container smartcampusexam-api-1 Created
+ Container smartcampusexam-db-1 Starting
+ Container smartcampusexam-db-1 Started
+ Container smartcampusexam-db-1 Waiting
+ Container smartcampusexam-db-1 Healthy
+ Container smartcampusexam-api-1 Starting
+ Container smartcampusexam-api-1 Started
+ Container smartcampusexam-db-1 Waiting
+ Container smartcampusexam-api-1 Waiting
+ Container smartcampusexam-api-1 Healthy
+ Container smartcampusexam-db-1 Healthy
+
+PS> curl.exe -s http://localhost:8000/tickets
+[{"id":1,"status":"OPEN","student_id":101,"title":"Wi-Fi connection problem"}]
+

@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Java
+target/
+build/
+*.class
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Course handouts are the teacher's material: keep them out of the repo
+*Student_Handbook*.pdf
+
+# Exam
+*.tar
+*.tar.gz
+*.zip
+*.log

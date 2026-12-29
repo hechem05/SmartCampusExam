@@ -1,0 +1,33 @@
+PS> $pf = Start-Job { kubectl -n exam port-forward --address 127.0.0.1 service/gateway 8081:80 }; Start-Sleep 4; Receive-Job $pf
+Forwarding from 127.0.0.1:8081 -> 80
+
+PS> curl.exe -s http://127.0.0.1:8081/gateway/health
+ok
+
+PS> curl.exe -s -o NUL -w "no key: %{http_code}" http://127.0.0.1:8081/api/tickets
+no key: 401
+
+PS> curl.exe -s -o NUL -w "wrong key: %{http_code}" -H "X-API-Key: wrong-key" http://127.0.0.1:8081/api/tickets
+wrong key: 401
+
+PS> curl.exe -s -o NUL -w "correct key: %{http_code}" -H "X-API-Key: campus-key" http://127.0.0.1:8081/api/tickets
+correct key: 200
+
+PS> curl.exe -s -i -X POST -H "X-API-Key: campus-key" -H "Content-Type: application/json" -d "@ticket.json" http://127.0.0.1:8081/api/tickets
+HTTP/1.1 201 CREATED
+Server: nginx/1.27.5
+Date: Tue, 29 Dec 2026 09:54:42 GMT
+Content-Type: application/json
+Content-Length: 77
+Connection: keep-alive
+{"id":1,"status":"OPEN","student_id":101,"title":"Wi-Fi connection problem"}
+
+PS> curl.exe -s -i -H "X-API-Key: campus-key" http://127.0.0.1:8081/api/tickets
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Tue, 29 Dec 2026 09:54:42 GMT
+Content-Type: application/json
+Content-Length: 79
+Connection: keep-alive
+[{"id":1,"status":"OPEN","student_id":101,"title":"Wi-Fi connection problem"}]
+
