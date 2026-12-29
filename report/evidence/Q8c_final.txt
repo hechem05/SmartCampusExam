@@ -1,9 +1,0 @@
-PS> kubectl -n exam get pods -l app=ticket -o "custom-columns=POD:.metadata.name,IMAGE:.spec.containers[0].image,READY:.status.containerStatuses[0].ready"
-POD                    IMAGE                  READY
-api-65554d9bc5-dsnkz   ticket-service:1.0.0   true
-api-65554d9bc5-jbx6q   ticket-service:1.0.0   true
-api-65554d9bc5-nkcm7   ticket-service:1.0.0   true
-
-PS> kubectl -n exam exec deployment/gateway -- wget -qO- http://api:5000/version
-{"pod":"api-65554d9bc5-dsnkz","version":"1.0.0"}
-
