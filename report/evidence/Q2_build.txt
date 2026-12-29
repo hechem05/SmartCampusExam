@@ -1,0 +1,45 @@
+PS> docker build -t ticket-service:1.0.0 .
+#0 building with "desktop-linux" instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 538B done
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+#3 [internal] load .dockerignore
+#3 transferring context: 189B done
+#3 DONE 0.0s
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#4 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 transferring context: 63B done
+#5 DONE 0.0s
+#6 [2/6] WORKDIR /app
+#6 CACHED
+#7 [3/6] COPY requirements.txt .
+#7 CACHED
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+#9 [5/6] COPY app.py .
+#9 CACHED
+#10 [6/6] RUN useradd --create-home --shell /usr/sbin/nologin appuser
+#10 CACHED
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:4e48f6135c613e6d8cfd26f5e09d4f387bf8a53bce238bad756b0dc68a56c881 done
+#11 exporting config sha256:039b2ee193ff1dcfc889b08deab568855226b9870b36c20452ab7a035a7cb1e0 done
+#11 exporting attestation manifest sha256:f9e40c4a3c21e36ced40338044125b9dc036817663328ebfac1e1513dddc2d58 0.1s done
+#11 exporting manifest list sha256:142a8e86766a74914ac501a78107b9f152a9fed5571b7226a312cff122013c99
+#11 exporting manifest list sha256:142a8e86766a74914ac501a78107b9f152a9fed5571b7226a312cff122013c99 0.0s done
+#11 naming to docker.io/library/ticket-service:1.0.0 done
+#11 unpacking to docker.io/library/ticket-service:1.0.0 0.0s done
+#11 DONE 0.2s
+
+PS> docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.ID}}\t{{.Size}}" ticket-service
+REPOSITORY       TAG       IMAGE ID       SIZE
+ticket-service   1.0.0     142a8e86766a   220MB
+ticket-service   2.0.0     f8a46d4df467   221MB
+
+PS> docker run --rm ticket-service:1.0.0 id
+uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+

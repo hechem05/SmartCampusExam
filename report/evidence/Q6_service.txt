@@ -1,0 +1,24 @@
+PS> kubectl apply -f k8s/service.yaml
+service/api created
+
+PS> kubectl -n exam get service api
+NAME   TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+api    ClusterIP   10.96.199.2   <none>        5000/TCP   0s
+
+PS> kubectl -n exam get endpointslices -l kubernetes.io/service-name=api
+NAME        ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+api-559ms   IPv4          5000    10.244.0.8,10.244.0.9   0s
+
+PS> $pf = Start-Job { kubectl -n exam port-forward service/api 8001:5000 }; Start-Sleep 4; Receive-Job $pf
+Forwarding from 127.0.0.1:8001 -> 5000
+Forwarding from [::1]:8001 -> 5000
+
+PS> curl.exe -s -i http://localhost:8001/health
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Tue, 29 Dec 2026 09:52:33 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 16
+{"status":"ok"}
+

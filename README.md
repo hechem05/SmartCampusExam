@@ -1,23 +1,19 @@
-# SOA Architecture and Web Services - TP
+# SmartCampus - SOA & Microservices practical exam
 
-Practical project for the SOA Architecture and Web Services course.
+Ticket Service (Flask) with PostgreSQL, run with Docker Compose and on Kubernetes (kind) behind an NGINX gateway.
 
-**Status:** workspace ready, waiting for the TP instructions. No service has been built yet.
-
-## Structure
-
-| Folder | Purpose |
+| File | Question |
 |---|---|
-| `contracts/` | Service contracts, written before the code: OpenAPI (REST), WSDL/XSD (SOAP), events |
-| `services/` | One folder per service, each with its own code, Dockerfile and data |
-| `gateway/` | API gateway configuration: routing, authentication, rate limiting |
-| `k8s/` | Kubernetes manifests |
-| `docs/` | Requirements, course checklist, design decisions |
-| `report/` | Final report and screenshots |
+| `Dockerfile` | Q1, Q2 |
+| `compose.yaml`, `.env.example` | Q3, Q4 |
+| `k8s/deployment.yaml` | Q5, Q7, Q8 |
+| `k8s/service.yaml` | Q6 |
+| `k8s/gateway-config.yaml` | Q9 |
+| `report/` | Report and command evidence |
 
-Folders the TP does not need will be removed once the instructions are known.
+## Run with Compose
 
-## Documents
-
-- [Requirements](docs/requirements.md)
-- [Course checklist](docs/course-checklist.md)
+1. Copy `.env.example` to `.env` and set the lab password.
+2. `docker build -t ticket-service:1.0.0 .`
+3. `docker compose up -d --wait`
+4. `curl http://localhost:8000/health`
