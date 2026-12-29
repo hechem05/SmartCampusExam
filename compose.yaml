@@ -26,6 +26,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped    # also comes back when Docker restarts
     # no "ports": PostgreSQL stays private to the Compose network
 
 volumes:
