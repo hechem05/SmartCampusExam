@@ -6,7 +6,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app: student
+    app: ticket                # was "student": matches the Pod label
   ports:
     - port: 5000
-      targetPort: 8000
+      targetPort: 5000         # was 8000: port the container listens on
