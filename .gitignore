@@ -28,3 +28,9 @@ Thumbs.db
 
 # Course handouts are the teacher's material: keep them out of the repo
 *Student_Handbook*.pdf
+
+# Exam
+*.tar
+*.tar.gz
+*.zip
+*.log
